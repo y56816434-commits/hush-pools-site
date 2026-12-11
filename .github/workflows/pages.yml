@@ -25,8 +25,12 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - uses: actions/upload-pages-artifact@v3
+      - name: Stage site
+        run: |
+          mkdir _site
+          cp index.html privacy.html terms.html style.css lang.js .nojekyll _site/
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
